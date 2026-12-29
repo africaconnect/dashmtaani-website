@@ -167,7 +167,7 @@ export const LaunchModal: React.FC<LaunchModalProps> = ({
                 src={SITE_CONFIG.assets.logoIconDark}
                 alt="DashMtaani logo icon"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover scale-110"
+                className="w-full h-full object-contain p-0.5 scale-110"
               />
             </div>
             <div>

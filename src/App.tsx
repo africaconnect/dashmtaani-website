@@ -99,7 +99,7 @@ export default function App() {
           <HomePage onNavigate={navigate} onOpenModal={openModal} />
         )}
         {currentRoute === 'how-it-works' && (
-          <HowItWorksPage onNavigate={navigate} onOpenModal={openModal} />
+          <HowItWorksPage onNavigate={navigate} />
         )}
         {currentRoute === 'pricing' && (
           <PricingPage onNavigate={navigate} onOpenModal={openModal} />

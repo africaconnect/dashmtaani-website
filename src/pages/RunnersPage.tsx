@@ -95,7 +95,7 @@ export const RunnersPage: React.FC<RunnersPageProps> = ({ onOpenModal }) => {
                     src={SITE_CONFIG.assets.logoIconDark}
                     alt="DashMtaani runner emblem"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover scale-110"
+                    className="w-full h-full object-contain p-0.5 scale-110"
                   />
                 </div>
                 <p className="text-xs font-semibold tracking-wider text-[#F59E0B] uppercase">

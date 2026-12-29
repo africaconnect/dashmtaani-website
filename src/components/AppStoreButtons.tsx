@@ -44,7 +44,8 @@ export const AppStoreButtons: React.FC<AppStoreButtonsProps> = ({
   className = '',
 }) => {
   const isLight = variant === 'light';
-  const btnPadding = size === 'sm' ? 'px-3.5 py-2' : 'px-4 py-2.5';
+  const btnPadding =
+    size === 'sm' ? 'px-2.5 py-2 sm:px-3.5' : 'px-2.5 py-2 sm:px-4 sm:py-2.5';
 
   const handlePress = (store: 'google-play' | 'app-store') => {
     const url = store === 'google-play' ? SITE_CONFIG.playStoreUrl : SITE_CONFIG.appStoreUrl;
@@ -60,10 +61,10 @@ export const AppStoreButtons: React.FC<AppStoreButtonsProps> = ({
     : 'bg-[#0E1522] text-white border border-white/15 hover:border-[#10B948]/60 hover:bg-[#141E30]';
 
   return (
-    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+    <div className={`w-full sm:w-auto flex items-center gap-2.5 sm:gap-3 ${className}`}>
       {showAppIcon && (
         <div
-          className={`shrink-0 overflow-hidden rounded-xl border ${
+          className={`hidden sm:block shrink-0 overflow-hidden rounded-xl border ${
             isLight
               ? 'border-slate-200 bg-white shadow-sm'
               : 'border-white/12 bg-[#070B12]'
@@ -74,40 +75,46 @@ export const AppStoreButtons: React.FC<AppStoreButtonsProps> = ({
             src={isLight ? SITE_CONFIG.assets.logoIconLight : SITE_CONFIG.assets.logoIconDark}
             alt="DashMtaani app icon"
             referrerPolicy="no-referrer"
-            className="w-full h-full object-cover scale-110"
+            className="w-full h-full object-contain p-0.5 scale-110"
           />
         </div>
       )}
 
-      <button
-        type="button"
-        onClick={() => handlePress('google-play')}
-        className={`group inline-flex items-center gap-2.5 rounded-xl transition-all duration-150 whitespace-nowrap shrink-0 min-h-[44px] ${btnPadding} ${baseBtnClass}`}
-        aria-label="Download DashMtaani on Google Play"
-      >
-        <GooglePlayIcon className="w-5 h-5 shrink-0" />
-        <span className="flex flex-col items-start text-left leading-none">
-          <span className="text-[10px] font-medium text-slate-300 tracking-wide">
-            {SITE_CONFIG.playStoreUrl ? 'GET IT ON' : 'COMING SOON ON'}
+      <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 sm:gap-3 w-full sm:w-auto">
+        <button
+          type="button"
+          onClick={() => handlePress('google-play')}
+          className={`group inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5 rounded-xl transition-all duration-150 whitespace-nowrap min-h-[46px] ${btnPadding} ${baseBtnClass}`}
+          aria-label="Download DashMtaani on Google Play"
+        >
+          <GooglePlayIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+          <span className="flex flex-col items-start text-left leading-none min-w-0">
+            <span className="text-[8.5px] sm:text-[10px] font-medium text-slate-300 tracking-wide">
+              {SITE_CONFIG.playStoreUrl ? 'GET IT ON' : 'COMING SOON ON'}
+            </span>
+            <span className="text-xs sm:text-sm font-semibold text-white mt-0.5">
+              Google Play
+            </span>
           </span>
-          <span className="text-sm font-semibold text-white mt-0.5">Google Play</span>
-        </span>
-      </button>
+        </button>
 
-      <button
-        type="button"
-        onClick={() => handlePress('app-store')}
-        className={`group inline-flex items-center gap-2.5 rounded-xl transition-all duration-150 whitespace-nowrap shrink-0 min-h-[44px] ${btnPadding} ${baseBtnClass}`}
-        aria-label="Download DashMtaani on the App Store"
-      >
-        <AppleIcon className="w-5 h-5 shrink-0 text-white" />
-        <span className="flex flex-col items-start text-left leading-none">
-          <span className="text-[10px] font-medium text-slate-300 tracking-wide">
-            {SITE_CONFIG.appStoreUrl ? 'DOWNLOAD ON THE' : 'COMING SOON ON'}
+        <button
+          type="button"
+          onClick={() => handlePress('app-store')}
+          className={`group inline-flex items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5 rounded-xl transition-all duration-150 whitespace-nowrap min-h-[46px] ${btnPadding} ${baseBtnClass}`}
+          aria-label="Download DashMtaani on the App Store"
+        >
+          <AppleIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0 text-white" />
+          <span className="flex flex-col items-start text-left leading-none min-w-0">
+            <span className="text-[8.5px] sm:text-[10px] font-medium text-slate-300 tracking-wide">
+              {SITE_CONFIG.appStoreUrl ? 'DOWNLOAD ON THE' : 'COMING SOON ON'}
+            </span>
+            <span className="text-xs sm:text-sm font-semibold text-white mt-0.5">
+              App Store
+            </span>
           </span>
-          <span className="text-sm font-semibold text-white mt-0.5">App Store</span>
-        </span>
-      </button>
+        </button>
+      </div>
     </div>
   );
 };

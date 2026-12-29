@@ -173,14 +173,20 @@ export const ContactPage: React.FC = () => {
                     </>
                   )}
                 </p>
-                <div className="flex flex-wrap items-center justify-center gap-3">
+                <div
+                  className={
+                    submitResult.status !== 'sent'
+                      ? 'grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-2.5 sm:gap-3 w-full sm:w-auto'
+                      : 'flex items-center justify-center'
+                  }
+                >
                   {submitResult.status !== 'sent' && (
                     <a
                       href={submitResult.mailtoUrl}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-white/20 hover:bg-white/[0.06] text-white text-sm font-semibold transition-colors min-h-[42px]"
+                      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-5 py-2.5 rounded-lg border border-white/20 hover:bg-white/[0.06] text-white text-xs sm:text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
                     >
-                      <Mail className="w-4 h-4 text-[#10B948]" />
-                      Send via Email App
+                      <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#10B948] shrink-0" />
+                      <span>Email App</span>
                     </a>
                   )}
                   <button
@@ -191,9 +197,10 @@ export const ContactPage: React.FC = () => {
                       setEmailOrPhone('');
                       setMessage('');
                     }}
-                    className="px-5 py-2.5 rounded-lg bg-[#10B948] hover:bg-[#19c953] text-[#070B12] text-sm font-semibold transition-colors min-h-[42px]"
+                    className="inline-flex items-center justify-center px-2.5 sm:px-5 py-2.5 rounded-lg bg-[#10B948] hover:bg-[#19c953] text-[#070B12] text-xs sm:text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
                   >
-                    Send another message
+                    <span className="sm:hidden">New message</span>
+                    <span className="hidden sm:inline">Send another message</span>
                   </button>
                 </div>
               </div>

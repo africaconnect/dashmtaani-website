@@ -1,18 +1,14 @@
 import React, { useState } from 'react';
 import { ArrowRight, CheckCircle2, Maximize2 } from 'lucide-react';
 import { REQUEST_STEPS } from '../data/content';
-import { AppStoreButtons } from './AppStoreButtons';
 import { ImageLightbox } from './ImageLightbox';
-import { SITE_CONFIG } from '../config/site';
 
 interface AppWalkthroughProps {
-  onStoreClick: (store: 'google-play' | 'app-store') => void;
   heading?: string;
   subheading?: string;
 }
 
 export const AppWalkthrough: React.FC<AppWalkthroughProps> = ({
-  onStoreClick,
   heading = 'How to request an errand in the app',
   subheading = 'Follow four real screens from the DashMtaani app — from tapping "Post a new errand" to automatic runner dispatch.',
 }) => {
@@ -124,8 +120,8 @@ export const AppWalkthrough: React.FC<AppWalkthroughProps> = ({
             )}
 
             {/* Next / Prev controls */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <div className="flex items-center gap-2">
+            <div className="pt-2">
+              <div className="grid grid-cols-2 sm:inline-flex sm:items-center gap-2.5 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() =>
@@ -133,7 +129,7 @@ export const AppWalkthrough: React.FC<AppWalkthroughProps> = ({
                       prev === 0 ? REQUEST_STEPS.length - 1 : prev - 1
                     )
                   }
-                  className="px-4 py-2 rounded-lg text-sm font-medium text-slate-200 border border-white/15 hover:bg-white/[0.06] transition-colors min-h-[40px] whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-4 py-2.5 rounded-lg text-sm font-medium text-slate-200 border border-white/15 hover:bg-white/[0.06] transition-colors min-h-[44px] whitespace-nowrap"
                 >
                   Previous
                 </button>
@@ -142,10 +138,10 @@ export const AppWalkthrough: React.FC<AppWalkthroughProps> = ({
                   onClick={() =>
                     setActiveIndex((prev) => (prev + 1) % REQUEST_STEPS.length)
                   }
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold text-[#070B12] bg-[#10B948] hover:bg-[#19c953] transition-colors min-h-[40px] whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-semibold text-[#070B12] bg-[#10B948] hover:bg-[#19c953] transition-colors min-h-[44px] whitespace-nowrap"
                 >
                   {activeIndex === REQUEST_STEPS.length - 1 ? 'Start over' : 'Next step'}
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               </div>
             </div>
@@ -225,31 +221,6 @@ export const AppWalkthrough: React.FC<AppWalkthroughProps> = ({
               </button>
             );
           })}
-        </div>
-
-        {/* Dedicated App Store & Play Store Download Strip directly below the 4 steps */}
-        <div className="mt-10 rounded-2xl bg-[#0E1522] border border-white/12 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl overflow-hidden bg-white border border-white/10 shrink-0 shadow-sm">
-              <img
-                src={SITE_CONFIG.assets.logoIconLight}
-                alt="DashMtaani mobile app icon"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover scale-110"
-              />
-            </div>
-            <div>
-              <h3 className="text-lg sm:text-xl font-bold text-white">
-                Ready to request your first errand?
-              </h3>
-              <p className="text-sm text-slate-300 mt-1 max-w-xl">
-                Get DashMtaani on Android or iPhone as soon as we launch. Store links
-                will be connected directly to Google Play and the App Store right here.
-              </p>
-            </div>
-          </div>
-
-          <AppStoreButtons onStoreClick={onStoreClick} className="shrink-0" />
         </div>
       </div>
 

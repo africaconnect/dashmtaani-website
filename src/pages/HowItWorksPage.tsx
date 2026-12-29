@@ -5,7 +5,6 @@ import { PageRoute, SITE_CONFIG } from '../config/site';
 
 interface HowItWorksPageProps {
   onNavigate: (route: PageRoute) => void;
-  onOpenModal: (ctx: 'general' | 'google-play' | 'app-store' | 'customer' | 'runner') => void;
 }
 
 const CUSTOMER_JOURNEY = [
@@ -66,7 +65,6 @@ const RUNNER_JOURNEY = [
 
 export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
   onNavigate,
-  onOpenModal,
 }) => {
   const [journeyTab, setJourneyTab] = useState<'customer' | 'runner'>('customer');
   const activeSteps = journeyTab === 'customer' ? CUSTOMER_JOURNEY : RUNNER_JOURNEY;
@@ -136,9 +134,8 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
         </div>
       </section>
 
-      {/* Interactive 4-Step Visual Walkthrough with Screenshots & App Store Buttons */}
+      {/* Interactive 4-Step Visual Walkthrough with Screenshots */}
       <AppWalkthrough
-        onStoreClick={(store) => onOpenModal(store)}
         heading="See the actual errand request flow"
         subheading="Every screen below shows how customers create an errand, check their walking-distance fare, and trigger automatic dispatch."
       />

@@ -33,8 +33,8 @@ export const SITE_CONFIG = {
   // Exact attached DashMtaani brand & walkthrough image assets
   assets: {
     logoWordmarkDark: '/assets/aistudio/image_991d81f7_493e3995.jpg',
-    logoIconDark: '/assets/aistudio/image_e088f151_50ba69ac.jpg',
-    logoIconLight: '/assets/aistudio/image_39f96183_66e1923e.jpg',
+    logoIconDark: '/assets/aistudio/image_7f953008_e7701528.png',
+    logoIconLight: '/assets/aistudio/image_6c82edf6_64873a62.png',
     step1Home: '/assets/aistudio/image_a95b2d79_104215cf.jpg',
     step2SelectRoute: '/assets/aistudio/image_f8c44263_e1caa7e0.jpg',
     step3PriceConfirm: '/assets/aistudio/image_3fbe0c71_7e49ad20.jpg',

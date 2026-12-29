@@ -64,34 +64,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenModal }) =
               </p>
 
               {/* Primary & Secondary CTAs */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5 pt-2">
                 <button
                   type="button"
                   onClick={() => onOpenModal('customer')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#10B948] hover:bg-[#19c953] text-[#070B12] text-sm sm:text-base font-bold transition-colors duration-150 whitespace-nowrap min-h-[48px]"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-[#10B948] hover:bg-[#19c953] text-[#070B12] text-xs sm:text-base font-bold transition-colors duration-150 whitespace-nowrap min-h-[48px]"
                 >
-                  Get an Errand Done
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Get an Errand Done</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('runners')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-transparent border border-white/20 hover:border-white/40 hover:bg-white/[0.05] text-white text-sm sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap min-h-[48px]"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-3 sm:py-3.5 rounded-xl bg-transparent border border-white/20 hover:border-white/40 hover:bg-white/[0.05] text-white text-xs sm:text-base font-semibold transition-colors duration-150 whitespace-nowrap min-h-[48px]"
                 >
                   Become a Runner
                 </button>
-              </div>
-
-              {/* App Store & Google Play Buttons with Dark Runner App Icon */}
-              <div className="pt-5 border-t border-white/[0.08]">
-                <p className="text-xs font-medium text-slate-400 mb-3">
-                  Download links for Google Play &amp; App Store · Connect live after launch
-                </p>
-                <AppStoreButtons
-                  onStoreClick={(store) => onOpenModal(store)}
-                  showAppIcon
-                  variant="dark"
-                />
               </div>
             </div>
 
@@ -107,7 +95,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenModal }) =
                           src={SITE_CONFIG.assets.logoIconDark}
                           alt="DashMtaani runner mark"
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover scale-110"
+                          className="w-full h-full object-contain p-0.5 scale-110"
                         />
                       </div>
                       <div className="leading-tight">
@@ -156,8 +144,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenModal }) =
         </div>
       </section>
 
-      {/* 2. INTERACTIVE 4-STEP APP WALKTHROUGH (All 4 screenshots + download icons) */}
-      <AppWalkthrough onStoreClick={(store) => onOpenModal(store)} />
+      {/* 2. INTERACTIVE 4-STEP APP WALKTHROUGH */}
+      <AppWalkthrough />
 
       {/* 3. ERRAND TYPES (Asymmetric Grid, Editorial Numbering) */}
       <section className="py-16 sm:py-22 border-t border-white/[0.07]">
@@ -301,21 +289,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenModal }) =
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3.5">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3.5">
                 <button
                   type="button"
                   onClick={() => onOpenModal('runner')}
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#10B948] hover:bg-[#19c953] text-[#070B12] text-sm font-bold transition-colors min-h-[44px] whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-3 rounded-xl bg-[#10B948] hover:bg-[#19c953] text-[#070B12] text-xs sm:text-sm font-bold transition-colors min-h-[46px] whitespace-nowrap"
                 >
-                  Apply to Become a Runner
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="sm:hidden">Apply as Runner</span>
+                  <span className="hidden sm:inline">Apply to Become a Runner</span>
+                  <ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                 </button>
                 <button
                   type="button"
                   onClick={() => onNavigate('runners')}
-                  className="px-5 py-3 rounded-xl border border-white/15 hover:bg-white/[0.05] text-white text-sm font-semibold transition-colors min-h-[44px] whitespace-nowrap"
+                  className="inline-flex items-center justify-center px-2.5 sm:px-5 py-3 rounded-xl border border-white/15 hover:bg-white/[0.05] text-white text-xs sm:text-sm font-semibold transition-colors min-h-[46px] whitespace-nowrap"
                 >
-                  Learn how earnings work
+                  <span className="sm:hidden">How Earnings Work</span>
+                  <span className="hidden sm:inline">Learn how earnings work</span>
                 </button>
               </div>
             </div>

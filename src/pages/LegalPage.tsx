@@ -28,7 +28,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ activeTab, onSelectTab }) 
         </h1>
 
         {/* Tab Selector */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 mb-8">
           {TABS.map((tab) => {
             const isActive = tab.key === activeTab;
             return (
@@ -36,7 +36,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ activeTab, onSelectTab }) 
                 key={tab.key}
                 type="button"
                 onClick={() => onSelectTab(tab.key)}
-                className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-colors whitespace-nowrap min-h-[40px] ${
+                className={`px-2.5 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold border transition-colors text-center min-h-[44px] ${
                   isActive
                     ? 'bg-[#172338] border-[#10B948]/60 text-white'
                     : 'bg-[#0E1522] border-white/[0.08] text-slate-400 hover:text-white'
