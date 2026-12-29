@@ -1,0 +1,6 @@
+{
+  "name": "DashMtaani",
+  "description": "Hyperlocal on-demand errands and local delivery platform for Kenya connecting customers with verified local runners using transparent walking-distance pricing and automatic dispatch.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
